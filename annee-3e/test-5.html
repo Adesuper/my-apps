@@ -195,7 +195,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const gcd=(a,b)=>b?gcd(b,a%b):a;
-function num(s){s=String(s||"").trim().replace(/[\s$¢]/g,"").replace(",",".");return /^-?\d*\.?\d+$/.test(s)?+s:NaN}
+function num(s){s=String(s||"").trim().replace(/[\s$¢]/g,"");s=/^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(s)?s.replace(/,/g,""):s.replace(",",".");return /^-?\d*\.?\d+$/.test(s)?+s:NaN}
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2400)}
 
 /* ================= state ================= */
@@ -553,6 +553,9 @@ document.addEventListener("input",e=>{const t=e.target;if(t.matches("input[data-
   render();connect();})();
 window.__T={ALL,ANS,ITEM,PARTS};
 })();
+
+// A new link opened in a tab that already shows this test only changes the part after "#": reload so the new link is used.
+window.addEventListener("hashchange",()=>location.reload());
 </script>
 </body>
 </html>

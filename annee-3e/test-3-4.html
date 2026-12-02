@@ -583,6 +583,9 @@ document.addEventListener("input",e=>{const t=e.target;if(t.matches("input[data-
   render();connect();})();
 window.__T={ALL,ANS,ITEM,PARTS};
 })();
+
+// A new link opened in a tab that already shows this test only changes the part after "#": reload so the new link is used.
+window.addEventListener("hashchange",()=>location.reload());
 </script>
 </body>
 </html>
