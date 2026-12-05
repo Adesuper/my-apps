@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Mission Décembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800;900&family=Literata:opsz,wght@7..72,400;7..72,600&family=Caveat:wght@500;700&display=swap">
+<style>
+:root{
+  --paper:#FBF7F1; --panel:#FFFFFF; --panel-2:#FFFBF5;
+  --ink:#231A2E; --ink-soft:#5E5470; --ink-faint:#958BA6;
+  --grid:rgba(160,120,200,.10); --line:#EDE4F2; --rule:#D9CCE6;
+  --orange:#D9620F; --orange-soft:#FDEBDD; --violet:#6B3FB8; --violet-soft:#EFE7FB;
+  --vert:#2E8B57; --vert-soft:#E4F4EB; --rouge:#C8394A; --rouge-soft:#FBE6E9;
+  --bleu:#2F4FC9; --bleu-soft:#E7ECFC; --or:#E8A317;
+  --shadow:0 8px 22px rgba(35,26,46,.09);
+  --display:"Gabarito","Trebuchet MS",system-ui,sans-serif;
+  --body:"Literata",Georgia,serif; --hand:"Caveat","Comic Sans MS",cursive;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#14101B; --panel:#1E1828; --panel-2:#241D30; --ink:#EEE8F6; --ink-soft:#B3A9C6; --ink-faint:#887E9C;
+  --grid:rgba(180,140,255,.06); --line:#30273E; --rule:#3C3150;
+  --orange:#F59A52; --orange-soft:#3A2414; --violet:#B597F2; --violet-soft:#2B2140;
+  --vert:#66C795; --vert-soft:#16301F; --rouge:#EE7D8B; --rouge-soft:#3A1C22; --bleu:#8FA8FF; --bleu-soft:#1E2946; --or:#F4C24F;
+  --shadow:0 8px 22px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{
+  --paper:#14101B; --panel:#1E1828; --panel-2:#241D30; --ink:#EEE8F6; --ink-soft:#B3A9C6; --ink-faint:#887E9C;
+  --grid:rgba(180,140,255,.06); --line:#30273E; --rule:#3C3150;
+  --orange:#F59A52; --orange-soft:#3A2414; --violet:#B597F2; --violet-soft:#2B2140;
+  --vert:#66C795; --vert-soft:#16301F; --rouge:#EE7D8B; --rouge-soft:#3A1C22; --bleu:#8FA8FF; --bleu-soft:#1E2946; --or:#F4C24F;
+  --shadow:0 8px 22px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--display);color:var(--ink);background-color:var(--paper);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 23px,var(--grid) 23px 24px),repeating-linear-gradient(to right,transparent 0 23px,var(--grid) 23px 24px);
+  line-height:1.5;font-size:17px;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4{margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+button,input,textarea{font-family:var(--display);color:inherit}
+button{cursor:pointer}
+a{color:var(--bleu)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:8px}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px}
+header.hero{background:linear-gradient(135deg,#0E3A5C,#2F6FB8 55%,#7FB3E0);color:#fff;padding:22px 0 20px}
+.hero .ey{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.85}
+.hero .ey a{color:#fff}
+.hero h1{font-size:clamp(1.7rem,6vw,2.5rem);font-weight:900;margin-top:4px}
+.hero p.s{opacity:.92;margin-top:6px;max-width:60ch;font-size:.98rem}
+.cd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px;margin-top:14px}
+.cd div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 13px}
+.cd b{display:block;font-size:1.5rem;font-weight:900}
+.cd span{font-size:.85rem;opacity:.9}
+.bar{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.tab{font-weight:700;font-size:.9rem;border:1px solid var(--line);background:var(--panel-2);padding:8px 13px;border-radius:12px;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.tot{margin-left:auto;font-weight:800;white-space:nowrap;align-self:center;font-size:.92rem;padding-left:8px}
+.tot b{color:var(--or)}
+main{padding-block:18px 70px}
+section[hidden]{display:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow);margin-bottom:14px}
+.ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ch .ic{font-size:1.5rem}
+.ch h3{font-size:1.15rem;flex:1 1 auto}
+.pill{font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:99px;background:var(--violet-soft);color:var(--violet);white-space:nowrap}
+.muted{color:var(--ink-soft);font-size:.94rem}
+.consigne{font-family:var(--hand);font-size:1.38rem;color:var(--orange);line-height:1.3;margin:6px 0}
+.tip{background:var(--orange-soft);border-radius:13px;padding:11px 14px;margin-top:10px;font-size:.95rem}
+.tip b{color:var(--orange)}
+.tip ul{margin:4px 0 0;padding-left:18px}
+.h2{font-size:1.35rem;font-weight:900;margin:22px 0 10px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}
+.act{display:flex;gap:12px;align-items:center;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow);width:100%}
+.act:hover{border-color:var(--violet)}
+.act .ic{font-size:1.6rem;width:46px;height:46px;flex:0 0 46px;border-radius:13px;display:grid;place-items:center;background:var(--violet-soft)}
+.act.ma .ic{background:var(--bleu-soft)} .act.le .ic{background:var(--rouge-soft)} .act.sc .ic{background:var(--vert-soft)}
+.act .tt{font-weight:800;display:block}
+.act .su{font-size:.84rem;color:var(--ink-soft);display:block}
+.act .st{margin-left:auto;color:var(--or);white-space:nowrap;font-size:1.05rem}
+.act.done{border-color:var(--vert)}
+.btn{font-weight:700;font-size:1rem;border:1.5px solid var(--line);background:var(--panel-2);padding:10px 17px;border-radius:13px}
+.btn:hover:not(:disabled){border-color:var(--violet)}
+.btn.primary{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn.good{background:var(--vert);border-color:var(--vert);color:#fff}
+.btn.small{font-size:.85rem;padding:7px 12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.prog{font-size:.84rem;color:var(--ink-faint);font-weight:700}
+.qbig{font-weight:800;font-size:clamp(1.15rem,4.4vw,1.5rem);margin:8px 0 4px;line-height:1.35}
+.story table{border-collapse:collapse;margin:8px 0 2px;font-family:var(--display)} .story td,.story th{border:1px solid var(--line);padding:5px 10px;text-align:left} .story th{background:var(--orange-soft)} .story p{margin:4px 0}
+.story{background:var(--panel-2);border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:12px;padding:11px 14px;font-family:var(--body);font-size:1.02rem;line-height:1.7;margin-top:6px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts.inl{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.opt{font-weight:700;font-size:1.02rem;border:2px solid var(--rule);background:var(--panel);border-radius:13px;padding:11px 13px;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--violet)}
+.opt.ok{border-color:var(--vert);background:var(--vert-soft);color:var(--vert)}
+.opt.no{border-color:var(--rouge);background:var(--rouge-soft);text-decoration:line-through;opacity:.8}
+.opt.sel{border-color:var(--violet);background:var(--violet-soft)}
+.ans{width:100%;max-width:260px;padding:11px 13px;font-size:1.3rem;font-weight:800;border:2px solid var(--rule);border-radius:12px;background:var(--panel-2)}
+.ans:focus{outline:none;border-color:var(--violet)}
+.ans.ok{border-color:var(--vert);background:var(--vert-soft)} .ans.no{border-color:var(--rouge);background:var(--rouge-soft)}
+.fb{font-weight:700;margin-top:8px;min-height:1.4em}
+.fb.ok{color:var(--vert)} .fb.no{color:var(--rouge)}
+.model{background:var(--vert-soft);border-radius:12px;padding:10px 13px;margin-top:8px;font-size:.95rem}
+.self{display:grid;gap:6px;margin-top:8px}
+.self label{display:flex;gap:9px;align-items:flex-start;font-size:.95rem}
+.self input{width:20px;height:20px;accent-color:var(--vert);flex:0 0 20px}
+.seqit{display:flex;gap:10px;align-items:center;text-align:left}
+.seqit .k{font-weight:900;color:var(--violet);min-width:22px}
+.src{font-size:.88rem}.src li{margin-bottom:3px}
+.why{background:var(--bleu-soft);border-radius:12px;padding:10px 13px;margin-top:8px;font-size:.95rem}
+pre.col{font-family:ui-monospace,Consolas,monospace;font-size:1.35rem;line-height:1.35;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 18px;display:inline-block;margin:8px 0 0}
+.win{text-align:center;padding:8px 0}
+.win .ws{font-size:2.8rem;letter-spacing:6px;color:var(--or)}
+.win h2{font-size:1.6rem;font-weight:900;margin-top:4px}
+.texte{font-family:var(--body);font-size:1.1rem;line-height:1.95;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-top:10px}
+.texte p+p{margin-top:10px}
+.order{display:grid;gap:8px;margin-top:10px}
+.slot{border:2px dashed var(--rule);border-radius:12px;padding:10px 13px;min-height:46px;font-weight:700;display:flex;gap:10px;align-items:center}
+.slot .n{color:var(--ink-faint);width:22px}
+.slot.fill{border-style:solid;border-color:var(--vert);background:var(--vert-soft)}
+table.lab{width:100%;border-collapse:collapse;margin-top:8px;font-size:.95rem}
+table.lab th,table.lab td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.lab th{background:var(--panel-2);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+table.lab input{width:100%;border:none;background:none;font-size:.95rem;padding:2px}
+textarea.f{width:100%;min-height:62px;border:1.5px solid var(--rule);border-radius:10px;padding:8px 10px;background:var(--panel-2);font-size:1rem;line-height:1.6;margin-top:4px}
+label.lb{font-weight:800;display:block;margin-top:12px}
+.timer{font-weight:900;font-size:2rem;font-variant-numeric:tabular-nums}
+.days{display:grid;gap:10px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 15px;box-shadow:var(--shadow)}
+.day.today{border:2px solid var(--orange)}
+.day.exam{background:var(--orange-soft);border-color:transparent}
+.day h3{font-size:1.05rem}
+.day .d{font-size:.8rem;color:var(--ink-faint);font-weight:700}
+.day ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.day li a{font-weight:700;text-decoration:none}
+.day li .s{color:var(--or);margin-left:6px}
+.parent{border:2px dashed var(--rule);border-radius:16px;padding:14px 16px;margin-top:14px}
+.parent h3{color:var(--violet);font-size:1.05rem}
+.parent li{margin-bottom:4px;font-size:.94rem;color:var(--ink-soft)}
+.parent li b{color:var(--ink)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-size:22px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.shake{animation:sh .35s}
+@keyframes sh{0%,100%{transform:none}30%{transform:translateX(-6px)}60%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.shake{animation:none}}
+@media print{.bar,.noprint,header.hero .cd{display:none!important}body{background:#fff;background-image:none}.card{box-shadow:none}}
+
+.act.le .ic{background:var(--rouge-soft)} .act.im .ic{background:var(--vert-soft)} .act.ma .ic{background:var(--bleu-soft)}
+details.fiche{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:10px}
+details.fiche summary{font-weight:800;font-size:1.08rem;padding:13px 16px;cursor:pointer}
+details.fiche .fb2{padding:0 16px 14px;font-size:.98rem}
+details.fiche ul,details.fiche ol{margin:0;padding-left:20px} details.fiche li{margin-bottom:5px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin-top:10px}
+.mods figure{margin:0;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:10px;font-size:.9rem}
+.chip{display:inline-block;background:var(--violet-soft);color:var(--violet);border-radius:99px;padding:2px 10px;margin:2px 0;font-size:.85rem;font-weight:700}
+.cnt{margin-top:6px;font-size:.95rem} .okc{color:var(--vert)} .noc{color:var(--rouge)}
+.story svg{max-width:320px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="ey"><a href="../index.html">Ma 3<sup>e</sup> année</a> · semaine du 7 décembre</p>
+    <h1>❄️ Mission Décembre</h1>
+    <p class="s">Trois défis avant la récompense en pyjama : la situation-problème de maths, la lettre à un proche et le minitest des verbes à l'imparfait. Les questions changent chaque fois : pratique autant que tu veux !</p>
+    <div class="cd" id="cd"></div>
+  </div>
+</header>
+<nav class="bar noprint"><div class="wrap tabs" id="tabs">
+  <button class="tab" data-t="plan">🗓️ Mon plan</button>
+  <button class="tab" data-t="maths">🧩 Maths</button>
+  <button class="tab" data-t="lettre">✉️ Lettre</button>
+  <button class="tab" data-t="imparfait">📝 Imparfait</button>
+  <span class="tot" id="tot"></span>
+</div></nav>
+
+<main class="wrap">
+<section id="plan"></section>
+
+<section id="maths" hidden>
+  <div class="card">
+    <div class="ch"><span class="ic">🧩</span><h3>Évaluation « résoudre » · mardi 8 décembre</h3></div>
+    <p class="muted">Un <b>gros problème</b> qui mélange : les <b>droites</b>, les <b>angles</b>, les <b>polygones</b> et les <b>additions et soustractions de grands nombres</b>.</p>
+    <div class="tip"><b>Ma démarche pour une situation-problème :</b> ① je lis tout le problème deux fois ② je souligne la question de chaque partie ③ j'encercle les données utiles et je barre celles qui ne servent pas ④ je fais un dessin ou un tableau si ça m'aide ⑤ je pose mes calculs en colonnes ⑥ je vérifie (une soustraction se vérifie avec une addition) ⑦ j'écris une phrase-réponse complète.</div>
+  </div>
+  <h2 class="h2">📒 Mes fiches</h2>
+  <div id="fichesMa"></div>
+  <h2 class="h2">🎯 Mes missions</h2>
+  <div class="acts" id="actsMa"></div>
+</section>
+
+<section id="lettre" hidden>
+  <div class="card">
+    <div class="ch"><span class="ic">✉️</span><h3>Évaluation d'écriture : une lettre à un proche · commence mercredi 9 décembre</h3></div>
+    <p class="muted">En classe, tu vas écrire une <b>lettre à une personne que tu aimes</b> (grand-maman, un cousin, une tante, un ami…), en suivant les consignes et le <b>modèle enseigné</b> par ton enseignante. Ici, tu apprends les parties de la lettre et tu prépares tes idées.</p>
+  </div>
+  <div id="fichesLe"></div>
+  <h2 class="h2">🎯 Mes missions</h2>
+  <div class="acts" id="actsLe"></div>
+</section>
+
+<section id="imparfait" hidden>
+  <div class="card">
+    <div class="ch"><span class="ic">📝</span><h3>Minitest : les verbes à l'imparfait · jeudi 10 décembre</h3></div>
+    <p class="muted">Des <b>phrases trouées</b> et des <b>devinettes</b> avec <b>avoir, être, aimer, aller</b> et <b>finir</b> à l'imparfait.</p>
+    <div class="tip"><b>Le secret de l'imparfait :</b> les terminaisons sont <b>les mêmes pour tous les verbes</b> : <b>-ais, -ais, -ait, -ions, -iez, -aient</b>. Il suffit de connaître le début du verbe : <b>av</b>-, <b>ét</b>-, <b>aim</b>-, <b>all</b>-, <b>finiss</b>-.</div>
+  </div>
+  <div id="fichesIm"></div>
+  <h2 class="h2">🎯 Mes missions</h2>
+  <div class="acts" id="actsIm"></div>
+</section>
+
+<section id="run" hidden><div class="card" id="runCard"></div></section>
+</main>
+
+<script>
+(function(){
+const KEY="mission-decembre-v1";
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+S.stars=S.stars||{};S.plan=S.plan||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.random()*a.length|0];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const stars=n=>"★".repeat(n)+"☆".repeat(3-n);
+const mc=(q,good,bad,why,extra)=>{const o=shuffle([good,...[...new Set(bad)].filter(b=>b!==good)]);return {type:"mc",q,o,a:o.indexOf(good),why,extra}};
+const qNum=(q,a,why,extra)=>({type:"num",q,a,why,extra});
+const word=(q,accept,why,extra)=>({type:"word",q,accept:[].concat(accept),why,extra});
+const GEN={};
+const take=(bank,n)=>shuffle(bank).slice(0,n).map(f=>f());
+
+/* ================= DRAWINGS ================= */
+const SV=(w,h,inner,label)=>`<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${Math.min(w*1.4,360)}px;display:block;margin:8px 0;color:var(--ink)" role="img" aria-label="${label}">${inner}</svg>`;
+const rot=(x,y,cx,cy,a)=>{const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return [cx+(x-cx)*c-(y-cy)*s,cy+(x-cx)*s+(y-cy)*c]};
+const ln=(x1,y1,x2,y2,w=3)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round"/>`;
+function linesSvg(kind){const a=R(0,170),cx=110,cy=80;let s="";
+  const seg=(dx,dy,ang,len)=>{const [x1,y1]=rot(cx-len+dx,cy+dy,cx,cy,ang),[x2,y2]=rot(cx+len+dx,cy+dy,cx,cy,ang);return ln(x1,y1,x2,y2)};
+  if(kind==="par"){s=seg(0,-25,a,80)+seg(R(-15,15),25,a,80)}
+  else if(kind==="perp"){s=seg(0,0,a,80)+seg(0,0,a+90,62);
+    if(Math.random()<.6){const p=(x,y)=>rot(cx+x,cy+y,cx,cy,a);const [x1,y1]=p(12,0),[x2,y2]=p(12,-12),[x3,y3]=p(0,-12);s+=`<path d="M${x1.toFixed(1)},${y1.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)} L${x3.toFixed(1)},${y3.toFixed(1)}" fill="none" stroke="var(--rouge)" stroke-width="2"/>`}}
+  else{const b=pick([30,40,50,130,140,150]);s=seg(0,0,a,80)+seg(0,0,a+b,70)}
+  return SV(220,160,s,"Deux droites")}
+function angleSvg(deg){const vx=110,vy=120,r=deg*Math.PI/180;const x=vx+100*Math.cos(r),y=vy-100*Math.sin(r);
+  const mark=deg===90?`<rect x="${vx}" y="${vy-16}" width="16" height="16" fill="none" stroke="var(--rouge)" stroke-width="2"/>`:`<path d="M${vx+26},${vy} A26,26 0 0 0 ${(vx+26*Math.cos(r)).toFixed(1)},${(vy-26*Math.sin(r)).toFixed(1)}" fill="none" stroke="var(--rouge)" stroke-width="2"/>`;
+  return SV(230,140,ln(vx,vy,vx+100,vy)+ln(vx,vy,x,y)+mark,"Un angle")}
+const poly=(pts,extra="")=>SV(200,150,`<polygon points="${pts.map(p=>p.join(",")).join(" ")}" fill="var(--violet-soft)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>${extra}`,"Une figure");
+function regular(n,irreg){const pts=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n+(irreg?(Math.random()-.5)*.5:0),rr=irreg?R(45,65):60;pts.push([+(100+rr*Math.cos(a)).toFixed(1),+(75+rr*Math.sin(a)).toFixed(1)])}return pts}
+const QUADS={
+  "un carré":()=>[[60,25],[140,25],[140,105],[60,105]],
+  "un rectangle":()=>[[30,40],[170,40],[170,110],[30,110]],
+  "un losange":()=>[[100,15],[155,75],[100,135],[45,75]],
+  "un parallélogramme":()=>[[55,40],[175,40],[145,110],[25,110]],
+  "un trapèze":()=>pick([[[65,40],[135,40],[175,110],[25,110]],[[30,40],[120,40],[170,110],[30,110]]]),
+};
+const NONPOLY=[
+  [SV(200,150,`<circle cx="100" cy="75" r="55" fill="var(--violet-soft)" stroke="currentColor" stroke-width="3"/>`,"Un cercle"),"Non : un cercle n'a pas de côtés droits."],
+  [SV(200,150,`<polyline points="40,110 60,30 140,30 160,110" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`,"Une ligne ouverte"),"Non : la figure n'est pas fermée."],
+  [SV(200,150,`<path d="M40,110 L160,110 L160,40 Q100,0 40,40 Z" fill="var(--violet-soft)" stroke="currentColor" stroke-width="3"/>`,"Une figure avec un côté courbe"),"Non : un des côtés est courbe."],
+  [SV(200,150,`<polygon points="40,30 160,120 160,30 40,120" fill="var(--violet-soft)" stroke="currentColor" stroke-width="3"/>`,"Deux triangles qui se croisent"),"Non : les côtés se croisent."],
+  [SV(200,150,`<path d="M100,20 A55,55 0 0 1 100,130 Z" fill="var(--violet-soft)" stroke="currentColor" stroke-width="3"/>`,"Un demi-cercle"),"Non : un des côtés est courbe."],
+];
+const NAMES={3:"un triangle",4:"un quadrilatère",5:"un pentagone",6:"un hexagone",7:"un heptagone",8:"un octogone"};
+
+/* ================= MATHS: FICHES ================= */
+const FICHES_MA=[
+ {ic:"📏",t:"Les droites",b:`<div class="mods">${[["par","Parallèles","Elles ne se rencontrent <b>jamais</b>, même si on les prolonge. Elles restent toujours à la même distance. Ex. : les rails d'un train."],["perp","Perpendiculaires","Elles se croisent en formant un <b>angle droit</b> (comme le coin d'une feuille). Ex. : le coin d'une porte."],["sec","Sécantes","Elles se <b>croisent</b>, mais sans angle droit. Ex. : les deux traits d'un X."]].map(([k,n,d])=>`<figure>${linesSvg(k)}<figcaption><b>${n}</b><br><span class="muted">${d}</span></figcaption></figure>`).join("")}</div><p class="muted" style="margin-top:8px">Des droites perpendiculaires sont aussi sécantes (elles se croisent), mais avec un angle droit. Une droite se prolonge à l'infini dans les deux sens.</p>`},
+ {ic:"📐",t:"Les angles",b:`<div class="mods">${[[90,"Angle droit","Comme le coin d'une feuille. On le marque avec un petit carré."],[45,"Angle aigu","<b>Plus petit</b> qu'un angle droit. Il est pointu."],[130,"Angle obtus","<b>Plus grand</b> qu'un angle droit. Il est ouvert."]].map(([d,n,t])=>`<figure>${angleSvg(d)}<figcaption><b>${n}</b><br><span class="muted">${t}</span></figcaption></figure>`).join("")}</div><ul style="margin-top:8px"><li>Un <b>angle</b> est formé par 2 lignes droites qui se rencontrent au <b>sommet</b>.</li><li>Pour vérifier si un angle est droit, on utilise le <b>coin d'une feuille</b> ou d'un cahier.</li><li>À l'horloge : à <b>3 h</b> et à <b>9 h</b>, les aiguilles forment un angle droit.</li></ul>`},
+ {ic:"🔷",t:"Les polygones",b:`<ul><li>Un <b>polygone</b> est une figure <b>fermée</b>, faite seulement de <b>lignes droites</b> (les côtés), qui ne se croisent pas.</li><li>Pas un polygone : un cercle (courbe), une figure ouverte, une figure avec un côté courbe.</li><li>Un <b>sommet</b> est un coin, là où deux côtés se rencontrent. Un polygone a autant de sommets que de côtés.</li></ul>
+   <table class="lab" style="margin-top:6px"><tr><th>Côtés</th><th>Nom</th></tr><tr><td>3</td><td>triangle</td></tr><tr><td>4</td><td>quadrilatère</td></tr><tr><td>5</td><td>pentagone</td></tr><tr><td>6</td><td>hexagone</td></tr><tr><td>7</td><td>heptagone</td></tr><tr><td>8</td><td>octogone</td></tr></table>
+   <h4 style="margin:12px 0 4px">Les quadrilatères</h4><div class="mods">${[["un carré","4 côtés égaux, 4 angles droits, 2 paires de côtés parallèles."],["un rectangle","4 angles droits, les côtés opposés sont égaux, 2 paires de côtés parallèles."],["un losange","4 côtés égaux, 2 paires de côtés parallèles (pas d'angle droit)."],["un parallélogramme","2 paires de côtés parallèles."],["un trapèze","Au moins 1 paire de côtés parallèles."]].map(([n,d])=>`<figure>${poly(QUADS[n]())}<figcaption><b>${n.replace(/^un /,"").replace(/^./,c=>c.toUpperCase())}</b><br><span class="muted">${d}</span></figcaption></figure>`).join("")}</div>`},
+ {ic:"🔢",t:"Additionner et soustraire de grands nombres",b:`<ul><li>J'<b>aligne</b> les nombres à droite : unités sous les unités, dizaines sous les dizaines…</li><li>Je commence par les <b>unités</b>. En addition, quand j'ai 10 ou plus, je fais une <b>retenue</b>. En soustraction, si le chiffre du haut est plus petit, j'<b>emprunte</b> à la position voisine.</li><li>Pour soustraire avec des zéros (5 000 − 1 368), j'emprunte de proche en proche : 5 000 = 4 milliers, 9 centaines, 9 dizaines, 10 unités.</li><li>Je <b>vérifie</b> : si 5 000 − 1 368 = 3 632, alors 3 632 + 1 368 doit donner 5 000.</li><li>J'<b>estime</b> d'abord : 2 980 + 1 495 ≈ 3 000 + 1 500 = 4 500.</li></ul><pre class="col">  2 8 4 7\n+ 1 5 6 9\n‾‾‾‾‾‾‾‾‾\n  4 4 1 6</pre>`},
+ {ic:"🧭",t:"Résoudre une situation-problème",b:`<ol><li><b>Je comprends</b> : je lis 2 fois. Qu'est-ce qu'on me demande ? Je souligne la question.</li><li><b>Je trie les données</b> : j'encercle ce qui est utile, je barre ce qui ne sert pas.</li><li><b>Je planifie</b> : quelles opérations ? Un dessin ou un tableau peut aider.</li><li><b>Je calcule</b> en colonnes, proprement, et je laisse mes traces.</li><li><b>Je vérifie</b> que ma réponse a du sens.</li><li><b>Je réponds</b> avec une phrase complète.</li></ol><p class="muted">À l'évaluation « résoudre », l'enseignante regarde surtout ta <b>démarche</b> : laisse toutes tes traces (dessins, calculs), même si tu effaces une idée.</p>`},
+];
+
+/* ================= MATHS: GENERATORS ================= */
+const LT={par:"parallèles",perp:"perpendiculaires",sec:"sécantes"};
+const LINE_O=["parallèles","perpendiculaires","sécantes"];
+GEN.droites=()=>{const t=R(0,5);
+  if(t<=1){const k=pick(["par","perp","sec"]);return {type:"mc",q:"Ces deux droites sont…",o:LINE_O,a:LINE_O.indexOf(LT[k]),why:k==="par"?"Elles ne se rencontreront jamais : parallèles.":k==="perp"?"Elles se croisent en formant un angle droit : perpendiculaires.":"Elles se croisent, mais l'angle n'est pas droit : sécantes.",extra:linesSvg(k)}}
+  if(t===2){const [s,k,w]=pick([["Les deux rails d'un chemin de fer","parallèles","Ils ne se rencontrent jamais."],["Les deux bords qui forment le coin d'une feuille","perpendiculaires","Ils forment un angle droit."],["Les deux traits de la lettre X","sécantes","Ils se croisent sans angle droit."],["Les deux traits de la lettre T","perpendiculaires","Ils forment un angle droit."],["Les deux traits verticaux de la lettre H","parallèles","Ils ne se rencontrent jamais."],["Les lignes d'une feuille lignée","parallèles","Elles ne se rencontrent jamais."],["Le bord du plancher et le bord d'un mur droit","perpendiculaires","Ils forment un angle droit."],["Les deux aiguilles d'une horloge à 1 h","sécantes","Elles se rencontrent sans angle droit."],["Les deux traits de la lettre L","perpendiculaires","Ils forment un angle droit."],["Les deux traits de la lettre V","sécantes","Ils se rencontrent sans angle droit."]]);
+    return {type:"mc",q:`${s} sont…`,o:LINE_O,a:LINE_O.indexOf(k),why:w}}
+  if(t===3)return pick([()=>mc("Des droites parallèles…","ne se rencontrent jamais, même si on les prolonge",["se croisent en formant un angle droit","se croisent au milieu"],"Comme des rails de train."),()=>mc("Des droites perpendiculaires…","se croisent en formant un angle droit",["ne se rencontrent jamais","se croisent sans angle droit"],"Comme le coin d'une feuille."),()=>mc("Deux droites perpendiculaires qui se croisent forment combien d'angles droits ?","4",["1","2"],"Autour du point où elles se croisent, il y a 4 angles droits."),()=>mc("Des droites sécantes…","se croisent",["ne se croisent jamais","sont toujours horizontales"],"Sécantes = qui se coupent.")])();
+  if(t===4){const [f,n]=pick([["un rectangle",2],["un carré",2],["un losange",2],["un parallélogramme",2],["un triangle",0]]);return qNum(`Combien de paires de côtés parallèles a ${f} ?`,n,n?`${f[0].toUpperCase()+f.slice(1)} a 2 paires de côtés parallèles (les côtés opposés).`:"Un triangle n'a aucun côté parallèle.",poly(f==="un triangle"?regular(3):QUADS[f]()))}
+  return pick([()=>mc("Une droite…","se prolonge à l'infini dans les deux sens",["a toujours 10 cm","s'arrête aux deux bouts"],"Un segment s'arrête ; une droite continue sans fin."),()=>mc("Dans un rectangle, deux côtés qui se touchent sont…","perpendiculaires",["parallèles","courbes"],"Ils forment un angle droit."),()=>mc("Dans un rectangle, deux côtés opposés sont…","parallèles",["perpendiculaires","sécantes"],"Ils ne se rencontrent jamais.")])()};
+const ANG_O=["un angle droit","un angle aigu","un angle obtus"];
+const angName=d=>d===90?"un angle droit":d<90?"un angle aigu":"un angle obtus";
+GEN.angles=()=>{const t=R(0,5);
+  if(t<=1){const d=pick([25,35,45,55,65,90,90,110,120,135,150]);return {type:"mc",q:"Quelle sorte d'angle est-ce ?",o:ANG_O,a:ANG_O.indexOf(angName(d)),why:d===90?"Il a la forme du coin d'une feuille.":d<90?"Il est plus petit qu'un angle droit.":"Il est plus grand qu'un angle droit.",extra:angleSvg(d)}}
+  if(t===2){const [h,d]=pick([[3,90],[9,90],[1,30],[2,60],[10,60],[11,30],[4,120],[5,150],[8,120],[7,150]]);return {type:"mc",q:`À ${h} h juste, les aiguilles de l'horloge forment…`,o:ANG_O,a:ANG_O.indexOf(angName(d)),why:d===90?"À 3 h et à 9 h, c'est un angle droit.":d<90?"Les aiguilles sont proches : angle aigu.":"Les aiguilles sont très écartées : angle obtus."}}
+  if(t===3){const [f,n]=pick([["un carré",4],["un rectangle",4],["un losange",0],["un triangle rectangle",1]]);return qNum(`Combien d'angles droits a ${f} ?`,n,n?`${f[0].toUpperCase()+f.slice(1)} a ${n} angle${n>1?"s":""} droit${n>1?"s":""}.`:"Un losange (qui n'est pas un carré) n'a aucun angle droit.")}
+  if(t===4)return pick([()=>mc("Un angle aigu est…","plus petit qu'un angle droit",["plus grand qu'un angle droit","exactement un angle droit"],"Aigu = pointu."),()=>mc("Un angle obtus est…","plus grand qu'un angle droit",["plus petit qu'un angle droit","toujours dans un carré"],"Obtus = ouvert."),()=>mc("Pour vérifier si un angle est droit, j'utilise…","le coin d'une feuille",["une gomme à effacer","un crayon de couleur"],"Le coin d'une feuille est un angle droit."),()=>mc("Le point où les deux côtés d'un angle se rencontrent s'appelle…","le sommet",["la droite","le centre"],"Le sommet de l'angle.")])();
+  return pick([()=>mc("Un triangle peut-il avoir 2 angles droits ?","Non",["Oui"],"Avec 2 angles droits, les côtés ne pourraient jamais se rejoindre."),()=>mc("Dans un carré, tous les angles sont…","droits",["aigus","obtus"],"Le carré a 4 angles droits."),()=>mc("Quel objet a un angle aigu ?","La pointe d'une part de pizza",["Le coin d'un livre","Le coin d'une porte"],"La pointe d'une pointe de pizza est pointue.")])()};
+GEN.poly=()=>{const t=R(0,5);
+  if(t<=1){if(Math.random()<.45){const n=R(3,8);return {type:"mc",q:"Cette figure est-elle un polygone ?",o:["Oui","Non"],a:0,why:"Oui : elle est fermée, faite de lignes droites qui ne se croisent pas.",extra:poly(regular(n,Math.random()<.5))}}
+    const [s,w]=pick(NONPOLY);return {type:"mc",q:"Cette figure est-elle un polygone ?",o:["Oui","Non"],a:1,why:w,extra:s}}
+  if(t===2){const n=R(3,8);const good=NAMES[n];return mc("Comment s'appelle ce polygone ?",good,shuffle(Object.values(NAMES).filter(x=>x!==good)).slice(0,3),`Il a ${n} côtés : c'est ${good}.`,poly(regular(n,Math.random()<.4)))}
+  if(t===3){const n=R(3,8),what=pick(["côtés","sommets"]);return qNum(`Combien de ${what} a ce polygone ?`,n,`Compte un par un : ${n} ${what}. Un polygone a autant de sommets que de côtés.`,poly(regular(n,Math.random()<.5)))}
+  if(t===4){const n=pick([5,6,8,3,7]);const good=NAMES[n];return mc(`Un polygone a ${n} côtés. C'est…`,good,shuffle(Object.values(NAMES).filter(x=>x!==good)).slice(0,3),`${n} côtés : ${good}.`)}
+  return pick([()=>{const a=pick([[6,3],[8,4],[5,3],[8,6]]);return qNum(`${NAMES[a[0]][0].toUpperCase()+NAMES[a[0]].slice(1)} a combien de côtés de plus que ${NAMES[a[1]]} ?`,a[0]-a[1],`${a[0]} − ${a[1]} = ${a[0]-a[1]}.`)},()=>{const n=pick([3,4,5,6]),k=R(2,4);return qNum(`Combien de côtés en tout ont ${k} ${NAMES[n].replace(/^un /,"")}s ?`,n*k,`${k} × ${n} = ${n*k} côtés.`)},()=>mc("Un polygone est une figure…","fermée, faite seulement de lignes droites",["ouverte, avec des courbes","toujours ronde"],"Fermée + lignes droites + côtés qui ne se croisent pas.")])()};
+const QN=Object.keys(QUADS);
+GEN.quad=()=>{const t=R(0,2);
+  if(t===0){const n=pick(QN);return mc("Quel est ce quadrilatère ?",n,QN.filter(x=>x!==n),{"un carré":"4 côtés égaux et 4 angles droits.","un rectangle":"4 angles droits, mais les côtés ne sont pas tous égaux.","un losange":"4 côtés égaux, mais pas d'angle droit.","un parallélogramme":"2 paires de côtés parallèles, pas d'angle droit, côtés pas tous égaux.","un trapèze":"Seulement 1 paire de côtés parallèles."}[n],poly(QUADS[n]()))}
+  if(t===1){const [d,n]=pick([["J'ai 4 côtés égaux et 4 angles droits.","un carré"],["J'ai 4 angles droits, mais mes 4 côtés ne sont pas tous égaux.","un rectangle"],["J'ai 4 côtés égaux, mais aucun angle droit.","un losange"],["J'ai seulement une paire de côtés parallèles.","un trapèze"],["J'ai 2 paires de côtés parallèles, aucun angle droit et mes côtés ne sont pas tous égaux.","un parallélogramme"]]);return mc(`Devinette : ${d} Qui suis-je ?`,n,QN.filter(x=>x!==n),`C'est ${n}.`)}
+  return pick([()=>mc("Un carré est-il aussi un rectangle ?","Oui, car il a 4 angles droits",["Non, jamais","Seulement s'il est grand"],"Un carré a 4 angles droits : c'est un rectangle spécial (avec 4 côtés égaux)."),()=>mc("Combien de côtés a un quadrilatère ?","4",["3","5","6"],"Quadri = 4."),()=>mc("Quel quadrilatère a 4 côtés égaux ?","le losange (et le carré)",["le trapèze","le rectangle"],"Le losange et le carré ont 4 côtés égaux."),()=>mc("Quelle figure N'EST PAS un quadrilatère ?","le pentagone",["le trapèze","le losange"],"Le pentagone a 5 côtés.")])()};
+function col(a,b,op){const w=Math.max(String(a).length,String(b).length)+2;return `<pre class="col">${fmt(a).padStart(w+1)}\n${op}${fmt(b).padStart(w)}\n${"‾".repeat(w+1)}</pre>`}
+GEN.calc=()=>{const t=R(0,7);let a,b;
+  if(t<=1){a=R(1200,6999);b=R(1100,9999-a);return qNum(`${fmt(a)} + ${fmt(b)} = ?`,a+b,`Unités, dizaines, centaines, milliers, avec les retenues : ${fmt(a+b)}.`,col(a,b,"+"))}
+  if(t<=3){a=R(3000,9999);b=R(1000,a-200);return qNum(`${fmt(a)} − ${fmt(b)} = ?`,a-b,`Je commence par les unités et j'emprunte quand il faut. ${fmt(a-b)}. Vérifie : ${fmt(a-b)} + ${fmt(b)} = ${fmt(a)}.`,col(a,b,"−"))}
+  if(t===4){a=pick([2000,3000,4000,5000,6000,8000,7005,4002,9000,6001]);b=R(1111,a-300);return qNum(`${fmt(a)} − ${fmt(b)} = ?`,a-b,`Avec des zéros, j'emprunte de proche en proche. ${fmt(a-b)}. Vérifie avec une addition.`,col(a,b,"−"))}
+  if(t===5){a=R(10000,49999);b=R(10000,49999);return qNum(`${fmt(a)} + ${fmt(b)} = ?`,a+b,`${fmt(a+b)}.`,col(a,b,"+"))}
+  if(t===6){a=R(1000,8000);b=R(500,9999-a);const c=a+b;return qNum(`${fmt(a)} + ☐ = ${fmt(c)}`,b,`Le terme manquant : ${fmt(c)} − ${fmt(a)} = ${fmt(b)}.`)}
+  a=R(1500,4999);b=R(1200,4999);const est=Math.round(a/1000)*1000+Math.round(b/1000)*1000;return mc(`Quelle est la meilleure estimation de ${fmt(a)} + ${fmt(b)} ?`,fmt(est),[fmt(est+1000),fmt(est-1000),fmt(est+2000)],`J'arrondis aux milliers : environ ${fmt(est)}.`)};
+const PRE=["Léa","Noah","Maya","Félix","Zoé","Samuel","Rosalie","Nathan","Amara","Liam"];
+GEN.wp=()=>{const n=pick(PRE),t=R(0,6);let a,b,c;
+  if(t===0){a=R(1200,3999);b=R(1100,3999);return qNum(`La bibliothèque a ${fmt(a)} livres de contes et ${fmt(b)} documentaires. Combien de livres en tout ?`,a+b,`En tout : addition. ${fmt(a)} + ${fmt(b)} = ${fmt(a+b)}.`)}
+  if(t===1){a=R(4000,9000);b=R(1200,a-500);return qNum(`Une salle de spectacle a ${fmt(a)} places. ${fmt(b)} billets sont vendus. Combien de places restent libres ?`,a-b,`Ce qui reste : soustraction. ${fmt(a)} − ${fmt(b)} = ${fmt(a-b)}.`)}
+  if(t===2){a=R(2000,5000);b=R(1000,a-150);return qNum(`${n} a ramassé ${fmt(a)} roches pour la collection. Sa sœur en a ${fmt(b)}. Combien de roches de plus a ${n} ?`,a-b,`« De plus » : je cherche l'écart. ${fmt(a)} − ${fmt(b)} = ${fmt(a-b)}.`)}
+  if(t===3){a=R(1000,3000);b=R(800,2000);c=R(500,1500);return qNum(`L'école a recyclé ${fmt(a)} canettes en octobre, ${fmt(b)} en novembre et ${fmt(c)} en décembre. Combien de canettes en tout ?`,a+b+c,`${fmt(a)} + ${fmt(b)} + ${fmt(c)} = ${fmt(a+b+c)}.`)}
+  if(t===4){a=pick([5000,6000,8000,10000]);b=R(1200,2500);c=R(900,1800);return qNum(`${n} veut parcourir ${fmt(a)} m à vélo. ${n} a déjà fait ${fmt(b)} m le matin et ${fmt(c)} m l'après-midi. Combien de mètres reste-t-il ?`,a-b-c,`Déjà fait : ${fmt(b)} + ${fmt(c)} = ${fmt(b+c)}. Reste : ${fmt(a)} − ${fmt(b+c)} = ${fmt(a-b-c)}.`)}
+  if(t===5){a=R(1500,4000);b=R(300,900);return qNum(`Un magasin avait ${fmt(a)} tuques. Il en vend ${fmt(b)}, puis il en reçoit 1 200 nouvelles. Combien de tuques a-t-il maintenant ?`,a-b+1200,`${fmt(a)} − ${fmt(b)} = ${fmt(a-b)}, puis + 1 200 = ${fmt(a-b+1200)}.`)}
+  a=R(2500,4500);b=R(1000,2400);return qNum(`Un avion parcourt ${fmt(a)} km le lundi et ${fmt(b)} km le mardi. Combien de kilomètres de plus le lundi ?`,a-b,`${fmt(a)} − ${fmt(b)} = ${fmt(a-b)} km.`)};
+
+/* Le gros problème : 3 situations, chacune en plusieurs parties */
+function parkSvg(){return SV(320,220,`<rect x="10" y="10" width="300" height="200" rx="10" fill="var(--vert-soft)" stroke="currentColor" stroke-width="2"/>
+  ${ln(30,50,290,50,6)}<text x="160" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">allée A</text>
+  ${ln(30,170,290,170,6)}<text x="115" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">allée B</text>
+  ${ln(80,30,80,195,6)}<text x="66" y="112" font-size="13" font-weight="700" fill="currentColor" transform="rotate(-90 66 112)">allée C</text>
+  ${ln(150,190,270,40,6)}<text x="225" y="125" font-size="13" font-weight="700" fill="currentColor">allée D</text>
+  <polygon points="110,75 140,65 160,95 130,120 105,105" fill="#F6C1D0" stroke="currentColor" stroke-width="2"/><text x="132" y="96" font-size="11" text-anchor="middle" fill="currentColor">fleurs</text>
+  <polygon points="230,140 268,140 285,160 247,160" fill="#BFD8FF" stroke="currentColor" stroke-width="2"/><text x="257" y="155" font-size="10" text-anchor="middle" fill="currentColor">bassin</text>`,"Plan du parc")}
+const SP=[
+ ()=>{const budget=pick([8000,9000,10000]),banc=R(1200,1900),jeux=R(3100,4200),arbres=R(850,1400);const total=banc+jeux+arbres;
+  const story=`<p><b>Le nouveau parc du quartier</b></p><p>La ville construit un parc. Voici le plan. Elle a un budget de <b>${fmt(budget)} $</b>. Elle achète des bancs pour <b>${fmt(banc)} $</b>, des jeux pour <b>${fmt(jeux)} $</b> et des arbres pour <b>${fmt(arbres)} $</b>. Le parc ouvrira dans 3 semaines.</p>${parkSvg()}`;
+  return {t:"Le nouveau parc",story,parts:[
+   mc("Partie A : les allées A et B sont…","parallèles",["perpendiculaires","sécantes"],"Elles ne se rencontrent jamais."),
+   mc("Partie B : les allées A et C sont…","perpendiculaires",["parallèles","sécantes"],"Elles se croisent en formant un angle droit."),
+   mc("Partie C : les allées B et D sont…","sécantes",["parallèles","perpendiculaires"],"Elles se croisent, mais sans angle droit."),
+   mc("Partie D : le massif de fleurs a 5 côtés. C'est…","un pentagone",["un hexagone","un quadrilatère","un octogone"],"5 côtés : pentagone."),
+   mc("Partie E : le bassin a une seule paire de côtés parallèles. C'est…","un trapèze",["un carré","un rectangle","un losange"],"Une seule paire de côtés parallèles : trapèze."),
+   qNum("Partie F : combien la ville dépense-t-elle en tout ?",total,`${fmt(banc)} + ${fmt(jeux)} + ${fmt(arbres)} = ${fmt(total)} $.`),
+   qNum("Partie G : combien d'argent reste-t-il dans le budget ?",budget-total,`${fmt(budget)} − ${fmt(total)} = ${fmt(budget-total)} $.`),
+   mc("Partie H : quelle information ne sert à rien pour les calculs ?","Le parc ouvrira dans 3 semaines.",[`Le budget est de ${fmt(budget)} $.`,`Les jeux coûtent ${fmt(jeux)} $.`],"Le nombre de semaines n'est utilisé dans aucun calcul.")],
+   end:`La ville dépense ${fmt(total)} $ et il lui reste ${fmt(budget-total)} $.`}},
+ ()=>{const c1=R(1500,2200),c2=R(1100,2100),c3=R(900,1400),goal=pick([5000,6000]);const tot=c1+c2+c3;const more=goal-tot;
+  const story=`<p><b>La collecte de canettes</b></p><p>Trois classes ramassent des canettes. La classe de 3<sup>e</sup> A en ramasse <b>${fmt(c1)}</b>, la 3<sup>e</sup> B <b>${fmt(c2)}</b> et la 3<sup>e</sup> C <b>${fmt(c3)}</b>. Leur objectif est de <b>${fmt(goal)}</b> canettes. Ensuite, elles fabriquent une affiche avec des formes géométriques (voir les figures).</p>${poly(regular(6))}${poly(QUADS["un losange"]())}`;
+  return {t:"La collecte de canettes",story,parts:[
+   qNum("Partie A : combien de canettes les trois classes ont-elles ramassées en tout ?",tot,`${fmt(c1)} + ${fmt(c2)} + ${fmt(c3)} = ${fmt(tot)}.`),
+   qNum(more>0?"Partie B : combien de canettes manque-t-il pour atteindre l'objectif ?":"Partie B : de combien de canettes ont-elles dépassé l'objectif ?",Math.abs(more),more>0?`${fmt(goal)} − ${fmt(tot)} = ${fmt(more)}.`:`${fmt(tot)} − ${fmt(goal)} = ${fmt(-more)}.`),
+   qNum("Partie C : combien de canettes la 3e A a-t-elle ramassées de plus que la 3e C ?",c1-c3,`${fmt(c1)} − ${fmt(c3)} = ${fmt(c1-c3)}.`),
+   mc("Partie D : la première figure de l'affiche est…","un hexagone",["un pentagone","un octogone"],"Elle a 6 côtés."),
+   mc("Partie E : la deuxième figure a 4 côtés égaux, mais pas d'angle droit. C'est…","un losange",["un carré","un rectangle","un trapèze"],"4 côtés égaux sans angle droit : losange."),
+   qNum("Partie F : combien de sommets en tout ont les deux figures ensemble ?",10,"6 + 4 = 10 sommets.")],
+   end:`Les classes ont ramassé ${fmt(tot)} canettes. ${more>0?`Il en manque ${fmt(more)} pour l'objectif.`:`Elles ont dépassé l'objectif de ${fmt(-more)}.`}`}},
+ ()=>{const p=pick(PRE),a=R(2400,3800),b=R(1500,2900),c=R(900,1600);
+  const story=`<p><b>Le jeu des cartes géométriques</b></p><p>${p} joue à un jeu. Chaque carte vaut des points :</p><table class="lab"><tr><th>Carte</th><th>Points</th></tr><tr><td>un angle droit</td><td>${fmt(a)}</td></tr><tr><td>des droites parallèles</td><td>${fmt(b)}</td></tr><tr><td>un polygone à 6 côtés</td><td>${fmt(c)}</td></tr></table><p>${p} pige ces 3 cartes :</p>${angleSvg(90)}${linesSvg("par")}${poly(regular(6))}<p>Son amie a <b>9 000</b> points.</p>`;
+  return {t:"Le jeu des cartes",story,parts:[
+   mc("Partie A : la carte 1 montre…","un angle droit",["un angle aigu","un angle obtus"],"Le petit carré montre un angle droit."),
+   mc("Partie B : la carte 2 montre des droites…","parallèles",["perpendiculaires","sécantes"],"Elles ne se rencontrent jamais."),
+   mc("Partie C : la carte 3 montre…","un hexagone",["un pentagone","un octogone"],"6 côtés : hexagone."),
+   qNum(`Partie D : combien de points a ${p} en tout avec ses 3 cartes ?`,a+b+c,`${fmt(a)} + ${fmt(b)} + ${fmt(c)} = ${fmt(a+b+c)}.`),
+   qNum("Partie E : quelle est la différence de points entre les deux joueurs ?",Math.abs(9000-(a+b+c)),`${fmt(Math.max(9000,a+b+c))} − ${fmt(Math.min(9000,a+b+c))} = ${fmt(Math.abs(9000-(a+b+c)))}.`),
+   mc("Partie F : qui gagne ?",a+b+c>9000?p:"Son amie",[a+b+c>9000?"Son amie":p,"C'est égal"],`${fmt(a+b+c)} contre 9 000.`)],
+   end:`${p} a ${fmt(a+b+c)} points, son amie 9 000 : ${a+b+c>9000?p+" gagne":"son amie gagne"} par ${fmt(Math.abs(9000-(a+b+c)))} points.`}},
+];
+const SPDECK=[];
+GEN.sp=()=>{if(!SPDECK.length)SPDECK.push(...shuffle(SP.map((f,i)=>i)));const P=SP[SPDECK.pop()]();const n=P.parts.length+1;
+  const out=P.parts.map((q,i)=>Object.assign(q,{storyHtml:P.story,step:`${P.t} · partie ${i+1} sur ${n}`,extra:(q.extra||"")+(q.type==="num"?`<p class="muted" style="margin-top:6px">📝 Sur ta feuille : pose ton calcul en colonnes, puis écris la réponse ici.</p>`:"")}));
+  out.push({type:"open",q:"Dernière partie : écris ta phrase-réponse complète.",model:P.end,check:["J'ai laissé toutes mes traces (calculs en colonnes, dessins).","J'ai vérifié mes soustractions avec une addition.","Ma phrase-réponse répond à la question."],storyHtml:P.story,step:`${P.t} · partie ${n} sur ${n}`});return out};
+GEN.examMa=()=>[GEN.droites(),GEN.droites(),GEN.angles(),GEN.angles(),GEN.poly(),GEN.poly(),GEN.quad(),GEN.calc(),GEN.calc(),GEN.calc(),GEN.wp(),...GEN.sp()];
+
+/* ================= LETTRE ================= */
+const LETTER=[["lieu","Lieu et date","Montréal, le 9 décembre 2026"],["appel","Formule d'appel","Chère grand-maman,"],["intro","Introduction","Comment vas-tu ? Je t'écris pour te raconter ma belle semaine à l'école."],["dev","Développement","Mardi, j'ai fait une évaluation de maths sur les polygones. J'ai bien réussi ! Jeudi, toute ma classe viendra à l'école en pyjama, car nous avons rempli le seau de roches."],["concl","Conclusion","J'ai très hâte de te voir pendant les vacances de Noël."],["salut","Formule de salutation","Je t'embrasse très fort,"],["sign","Signature","Israël"]];
+const PART_NAMES=LETTER.map(l=>l[1]);
+const FICHES_LE=[{ic:"✉️",t:"Les parties d'une lettre (avec un exemple)",b:`<div class="texte" style="font-size:1rem">${LETTER.map(([k,n,t])=>`<p style="margin:6px 0;${k==="lieu"?"text-align:right":k==="salut"||k==="sign"?"text-align:right":""}"><span class="chip">${n}</span><br>${esc(t)}</p>`).join("")}</div>
+  <ul style="margin-top:10px"><li><b>Lieu et date</b> : en haut à droite. La ville, une virgule, puis « le » et la date.</li><li><b>Formule d'appel</b> : à qui j'écris, suivie d'une <b>virgule</b>. « Cher » pour un garçon ou un homme, « <b>Chère</b> » pour une fille ou une femme.</li><li><b>Introduction</b> : je salue la personne et je dis pourquoi j'écris.</li><li><b>Développement</b> : ce que je raconte (mes nouvelles, une question…). Un paragraphe par idée.</li><li><b>Conclusion</b> : je termine mon message (un souhait, une invitation, « J'ai hâte de te voir »).</li><li><b>Formule de salutation</b> : je dis au revoir, suivie d'une virgule (« Je t'embrasse, », « Bisous, », « À bientôt, »).</li><li><b>Signature</b> : mon prénom.</li><li>À un proche, j'écris avec <b>tu</b>.</li></ul>`}];
+const LQ=[
+ ()=>{const [k,n,t]=pick(LETTER);return mc(`Dans une lettre, « ${t} » est…`,n,PART_NAMES.filter(x=>x!==n).sort(()=>Math.random()-.5).slice(0,3),`C'est ${n.toLowerCase()==="introduction"?"l'introduction":"la partie « "+n+" »"}.`)},
+ ()=>{const [k,n,t]=pick(LETTER);return mc(`Où place-t-on « ${n.toLowerCase()} » ?`,{lieu:"En haut, à droite",appel:"Au début, avant le message",intro:"Au début du message",dev:"Au milieu du message",concl:"À la fin du message",salut:"Après la conclusion, avant la signature",sign:"Tout à la fin"}[k],["En haut, à droite","Au milieu du message","Tout à la fin","Au début, avant le message"],"Regarde l'ordre : lieu et date, formule d'appel, introduction, développement, conclusion, formule de salutation, signature.")},
+ ()=>{const [who,good,bad]=pick([["ta grand-mère","Chère grand-maman,",["Cher grand-maman,","Chère grand-maman"]],["ton grand-père","Cher grand-papa,",["Chère grand-papa,","Cher grand-papa"]],["ta tante Sarah","Chère tante Sarah,",["Cher tante Sarah,","chère tante Sarah"]],["ton cousin Léo","Cher Léo,",["Chère Léo,","Cher Léo"]],["ton amie Maya","Chère Maya,",["Cher Maya,","Chère Maya"]]]);return mc(`Quelle est la bonne formule d'appel pour écrire à ${who} ?`,good,bad,"« Cher » pour un garçon, « Chère » pour une fille, et une virgule à la fin.")},
+ ()=>mc("Quelle est la bonne façon d'écrire le lieu et la date ?","Montréal, le 9 décembre 2026",["le 9 Décembre 2026 Montréal","Montréal 9-12"],"La ville, une virgule, « le », puis le jour, le mois (sans majuscule) et l'année."),
+ ()=>mc("Quelle phrase est une bonne introduction ?","Bonjour ! Comment vas-tu ? Je t'écris pour te raconter mes vacances.",["Je t'embrasse très fort,","J'ai hâte de te voir à Noël."],"L'introduction salue et dit pourquoi on écrit."),
+ ()=>mc("Quelle phrase va dans la conclusion ?","J'ai très hâte de te revoir pendant les vacances !",["Montréal, le 9 décembre 2026","Chère tante Sarah,"],"La conclusion termine le message."),
+ ()=>mc("Quelle est une formule de salutation ?",pick(["Je t'embrasse très fort,","Gros bisous,","À bientôt,"]),["Cher Léo,","Comment vas-tu ?","Montréal, le 9 décembre"],"La formule de salutation sert à dire au revoir."),
+ ()=>mc("Quand j'écris une lettre à un proche (grand-maman, cousin), j'utilise…","« tu »",["« vous »","« ils »"],"Avec quelqu'un de proche, on se tutoie."),
+ ()=>mc("Qu'est-ce qui suit toujours la formule d'appel ?","une virgule",["un point d'interrogation","rien du tout"],"Chère grand-maman, ← la virgule !"),
+ ()=>mc("Dans quelle partie racontes-tu tes nouvelles ?","le développement",["la signature","le lieu et la date"],"Le développement est le cœur de la lettre."),
+ ()=>mc("Qu'écris-tu comme signature ?","Mon prénom",["La date","Le nom de l'école"],"La signature, c'est ton prénom."),
+ ()=>({type:"seq",q:"Remets le début de la lettre dans l'ordre.",first:"Lieu et date",o:["Formule d'appel","Introduction","Développement"],why:"Lieu et date → formule d'appel → introduction → développement."}),
+ ()=>({type:"seq",q:"Remets la fin de la lettre dans l'ordre.",first:"Développement",o:["Conclusion","Formule de salutation","Signature"],why:"Développement → conclusion → formule de salutation → signature."}),
+];
+GEN.lparts=()=>pick(LQ.slice(0,2))();GEN.lform=()=>pick(LQ.slice(2,11))();GEN.lordre=()=>pick(LQ.slice(11))();
+
+/* ================= IMPARFAIT ================= */
+const PR=["je","tu","il/elle/on","nous","vous","ils/elles"];
+const CONJ={avoir:["avais","avais","avait","avions","aviez","avaient"],"être":["étais","étais","était","étions","étiez","étaient"],aimer:["aimais","aimais","aimait","aimions","aimiez","aimaient"],aller:["allais","allais","allait","allions","alliez","allaient"],finir:["finissais","finissais","finissait","finissions","finissiez","finissaient"]};
+const PRES={avoir:["ai","as","a","avons","avez","ont"],"être":["suis","es","est","sommes","êtes","sont"],aimer:["aime","aimes","aime","aimons","aimez","aiment"],aller:["vais","vas","va","allons","allez","vont"],finir:["finis","finis","finit","finissons","finissez","finissent"]};
+const FUT={avoir:["aurai","auras","aura","aurons","aurez","auront"],"être":["serai","seras","sera","serons","serez","seront"],aimer:["aimerai","aimeras","aimera","aimerons","aimerez","aimeront"],aller:["irai","iras","ira","irons","irez","iront"],finir:["finirai","finiras","finira","finirons","finirez","finiront"]};
+const VERBS=Object.keys(CONJ);
+const END=["-ais","-ais","-ait","-ions","-iez","-aient"];
+const vowel=v=>/^[aeiouéê]/.test(CONJ[v][0]);
+// subjects: [text, person index]
+const SUBJ=[["Je",0],["Tu",1],["Il",2],["Elle",2],["On",2],["Nous",3],["Vous",4],["Ils",5],["Elles",5],["Mon frère",2],["Ma cousine",2],["Le chat",2],["Mes amis",5],["Les élèves",5],["Ma sœur et moi, nous",3],["Toi et Léo, vous",4]];
+const COMP={avoir:["un chat tout noir.","peur des orages.","froid ce matin-là.","une belle tuque rouge.","beaucoup de devoirs."],"être":["à la plage tout l'été.","en retard pour l'autobus.","dans la cour d'école.","malades la semaine passée.","au chalet pour les vacances."],aimer:["jouer au soccer.","les crêpes au sirop d'érable.","beaucoup les dinosaures.","lire des bandes dessinées.","patiner sur le lac."],aller:["à l'école à pied.","au parc chaque samedi.","chez grand-maman le dimanche.","à la piscine en été.","à la bibliothèque après l'école."],finir:["le casse-tête avant le souper.","la course en premier.","le livre en une soirée.","le dessin avant la récréation.","le travail très vite."]};
+const subjTxt=(s,v)=>s[1]===0&&vowel(v)?"J'":s[0];
+const showForm=(v,p)=>(p===0&&vowel(v)?"j'":(p===0?"je ":PR[p].split("/")[0]+" "))+CONJ[v][p];
+GEN.trous=()=>{const v=pick(VERBS);let s=pick(SUBJ);if(v==="être"&&/malades/.test(COMP[v][3])&&false)s=s;const comp=pick(COMP[v]);
+  const fixComp=(v==="être"&&comp.startsWith("malades")&&s[1]<3)?"malade la semaine passée.":comp;const form=CONJ[v][s[1]];
+  return word(`${subjTxt(s,v)} ___ ${fixComp} (${v})`,form,`${s[0]==="Je"&&vowel(v)?"J'":s[0]} → ${form}. Terminaison ${END[s[1]]}.`)};
+GEN.choix=()=>{const v=pick(VERBS),s=pick(SUBJ),good=CONJ[v][s[1]];const comp=pick(COMP[v]);const fixComp=(v==="être"&&comp.startsWith("malades")&&s[1]<3)?"malade la semaine passée.":comp;
+  const bad=[...new Set([CONJ[v][(s[1]+2)%6],CONJ[v][(s[1]+3)%6],PRES[v][s[1]],FUT[v][s[1]]])].filter(x=>x!==good);
+  return mc(`Hier, ${subjTxt(s,v)==="J'"?"j'":subjTxt(s,v).replace(/^./,c=>c.toLowerCase())} ___ ${fixComp} (${v}, à l'imparfait)`,good,shuffle(bad).slice(0,3),`À l'imparfait : ${good}. ${PRES[v][s[1]]===bad.find(b=>b===PRES[v][s[1]])?`(${PRES[v][s[1]]} est au présent.)`:""}`.trim())};
+GEN.devinette=()=>{const t=R(0,4),v=pick(VERBS),p=R(0,5),f=CONJ[v][p];
+  if(t===0)return word(`Devinette : je suis le verbe « ${v} », avec « ${PR[p]} », à l'imparfait. Qui suis-je ?`,f,`${showForm(v,p)}.`);
+  if(t===1)return word(`Devinette : avec « ${PR[p]} », je finis par ${END[p]}, et je viens du verbe « ${v} ». Qui suis-je ?`,f,`${showForm(v,p)}.`);
+  if(t===2)return mc(`Devinette : « ${f} » vient de quel verbe ?`,v,VERBS.filter(x=>x!==v),`${f} : verbe ${v}.`);
+  if(t===3){const good=PR[p];return mc(`Devinette : « ${f} » va avec quel pronom ?`,good,PR.filter(x=>x!==good&&!(p<2&&x===PR[1-p])),p<2?`${f} va avec « je » ET avec « tu » (même terminaison -ais).`:`${f} : ${good}.`)}
+  const [pres,pp]=[PRES[v][p],p];return word(`Devinette : aujourd'hui, ${PR[pp].split("/")[0]} ${pres}… Hier, ${PR[pp].split("/")[0]} ___ (même verbe, à l'imparfait). Qui suis-je ?`,f,`Présent : ${pres}. Imparfait : ${f}.`)};
+GEN.term=()=>{const t=R(0,3),p=R(0,5);
+  if(t===0)return mc(`À l'imparfait, quelle terminaison va avec « ${PR[p]} » ?`,END[p],[...new Set(END)].filter(e=>e!==END[p]),`${PR[p]} → ${END[p]} (pour tous les verbes).`);
+  if(t===1){const v=pick(VERBS);const good=CONJ[v][0].replace(/ais$/,"");return mc(`Quel est le radical (le début) de « ${v} » à l'imparfait ?`,good,["av","ét","aim","all","finiss","fin","ser"].filter(x=>x!==good).sort(()=>Math.random()-.5).slice(0,3),`${v} → ${good}- + terminaison : ${CONJ[v][3]}.`)}
+  if(t===2){const v=pick(VERBS);const opts=shuffle([CONJ[v][p],PRES[v][p],FUT[v][p]]);return {type:"mc",q:`Lequel est à l'imparfait ? (verbe ${v})`,o:opts,a:opts.indexOf(CONJ[v][p]),why:`${CONJ[v][p]} : terminaison ${END[p]}. ${PRES[v][p]} est au présent, ${FUT[v][p]} au futur.`}}
+  return mc("Quel verbe prend « iss » à l'imparfait ?","finir (je finissais)",["aimer (j'aimais)","aller (j'allais)","avoir (j'avais)"],"Finir → finiss- : je finissais, nous finissions.")};
+GEN.table=()=>{const v=pick(VERBS),p=R(0,5);return word(`Conjugue « ${v} » à l'imparfait : ${p===0&&vowel(v)?"j'":PR[p]} ___`,CONJ[v][p],`${v} à l'imparfait : ${CONJ[v].map((f,i)=>(i===0&&vowel(v)?"j'":PR[i]+" ")+f).join(", ")}.`)};
+GEN.examIm=()=>[...Array.from({length:10},GEN.trous),...Array.from({length:6},GEN.devinette),GEN.choix(),GEN.choix(),GEN.term(),GEN.term()];
+const FICHES_IM=[{ic:"📚",t:"Les 5 verbes à l'imparfait",b:`<div class="mods" style="grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))">${VERBS.map(v=>`<figure><b style="font-size:1.05rem">${v}</b><table class="lab" style="margin-top:6px">${CONJ[v].map((f,i)=>`<tr><td>${i===0&&vowel(v)?"j'":PR[i]}</td><td><b>${f.replace(/(ais|ait|ions|iez|aient)$/,"<span style='color:var(--rouge)'>$1</span>")}</b></td></tr>`).join("")}</table></figure>`).join("")}</div>
+  <ul style="margin-top:10px"><li>Les terminaisons en rouge sont <b>pareilles pour tous les verbes</b> : -ais, -ais, -ait, -ions, -iez, -aient.</li><li>Avec <b>avoir, être, aimer, aller</b>, « je » devient <b>j'</b> : j'avais, j'étais, j'aimais, j'allais.</li><li><b>Finir</b> prend <b>iss</b> : je fin<b>iss</b>ais.</li><li><b>Être</b> commence par <b>ét</b> avec un accent : j'<b>é</b>tais.</li><li>L'imparfait raconte ce qui se passait <b>avant</b>, souvent : « Quand j'<b>étais</b> petit, j'<b>aimais</b> les dinosaures. »</li></ul>`}];
+
+/* ================= ACTIVITIES ================= */
+const ACTS={
+ droites:{s:"ma",ic:"📏",tt:"Les droites",su:"Parallèles, perpendiculaires, sécantes",n:10,gen:()=>GEN.droites()},
+ angles:{s:"ma",ic:"📐",tt:"Les angles",su:"Droit, aigu, obtus",n:10,gen:()=>GEN.angles()},
+ poly:{s:"ma",ic:"🔷",tt:"Les polygones",su:"Polygone ou non ? Combien de côtés ?",n:10,gen:()=>GEN.poly()},
+ quad:{s:"ma",ic:"🟦",tt:"Les quadrilatères",su:"Carré, rectangle, losange, trapèze…",n:8,gen:()=>GEN.quad()},
+ calc:{s:"ma",ic:"➕",tt:"Grands nombres : + et −",su:"En colonnes, avec retenues et emprunts",n:10,gen:()=>GEN.calc()},
+ wp:{s:"ma",ic:"📖",tt:"Petits problèmes",su:"Additions et soustractions en histoires",n:8,gen:()=>GEN.wp()},
+ sp:{s:"ma",ic:"🧩",tt:"Le gros problème",su:"Comme à l'évaluation : tout mélangé",n:1,gen:()=>GEN.sp(),multi:true},
+ examMa:{s:"ma",ic:"📝",tt:"Évaluation pour pratiquer",su:"11 questions + un gros problème",gen:()=>GEN.examMa(),bank:1},
+ lparts:{s:"le",ic:"🧩",tt:"Les parties de la lettre",su:"Lieu et date, formule d'appel…",n:10,gen:()=>GEN.lparts()},
+ lordre:{s:"le",ic:"🔀",tt:"Dans le bon ordre",su:"Remets la lettre en ordre",n:4,gen:()=>GEN.lordre()},
+ lform:{s:"le",ic:"✍️",tt:"Bien écrire sa lettre",su:"Cher ou chère ? Virgule ? Tu ou vous ?",n:10,gen:()=>GEN.lform()},
+ lplan:{s:"le",ic:"🗒️",tt:"Mon plan de lettre",su:"À qui ? Quoi raconter ?",special:"lplan"},
+ lecrire:{s:"le",ic:"✉️",tt:"J'écris ma lettre",su:"Avec la liste de vérification",special:"lecrire"},
+ table:{s:"im",ic:"📚",tt:"Je conjugue",su:"Les 5 verbes, toutes les personnes",n:12,gen:()=>GEN.table()},
+ term:{s:"im",ic:"🔤",tt:"Les terminaisons",su:"-ais, -ait, -ions, -iez, -aient",n:10,gen:()=>GEN.term()},
+ trous:{s:"im",ic:"✏️",tt:"Phrases trouées",su:"J'écris le verbe à l'imparfait",n:12,gen:()=>GEN.trous()},
+ choix:{s:"im",ic:"🎯",tt:"Le bon verbe",su:"Imparfait, présent ou futur ?",n:10,gen:()=>GEN.choix()},
+ devinette:{s:"im",ic:"🕵️",tt:"Devinettes",su:"Qui suis-je ?",n:10,gen:()=>GEN.devinette()},
+ examIm:{s:"im",ic:"📝",tt:"Minitest pour pratiquer",su:"20 questions, comme le 10 décembre",gen:()=>GEN.examIm(),bank:1},
+};
+const TOTAL=Object.keys(ACTS).length*3;
+const got=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+function renderActs(){[["ma","actsMa"],["le","actsLe"],["im","actsIm"]].forEach(([s,id])=>{
+  $(id).innerHTML=Object.entries(ACTS).filter(([k,a])=>a.s===s).map(([k,a])=>{const st=S.stars[k]||0;
+    return `<button class="act ${s}${st?" done":""}" data-act="${k}"><span class="ic">${a.ic}</span><span><span class="tt">${a.tt}</span><span class="su">${a.su}</span></span><span class="st">${stars(st)}</span></button>`}).join("")});
+  $("tot").innerHTML=`<b>★</b> ${got()} / ${TOTAL}`}
+const fiches=(list)=>list.map((f,i)=>`<details class="fiche"${i===0?" open":""}><summary>${f.ic} ${f.t}</summary><div class="fb2">${f.b}</div></details>`).join("");
+function renderFiches(){$("fichesMa").innerHTML=fiches(FICHES_MA);$("fichesLe").innerHTML=fiches(FICHES_LE);$("fichesIm").innerHTML=fiches(FICHES_IM)}
+
+/* ================= PLAN ================= */
+const DATES={ma:new Date(2026,11,8),le:new Date(2026,11,9),im:new Date(2026,11,10)};
+const DAYS=[
+ {d:new Date(2026,11,4),n:"Vendredi 4 décembre",a:["droites","angles","table"],note:"Lis les fiches « Les droites » et « Les angles »."},
+ {d:new Date(2026,11,5),n:"Samedi 5 décembre",a:["poly","quad","calc","term"],note:"Lis la fiche « Les polygones »."},
+ {d:new Date(2026,11,6),n:"Dimanche 6 décembre",a:["wp","sp","trous","lparts"],note:"Le gros problème : fais-le sur une feuille, comme à l'école."},
+ {d:new Date(2026,11,7),n:"Lundi 7 décembre",a:["examMa","sp","choix","lordre"],note:"Révise aussi la pratique du duotang de maths."},
+ {d:new Date(2026,11,8),n:"Mardi 8 décembre",exam:"🧩 Évaluation « résoudre » en maths",a:["lform","lplan","devinette"],note:"Le soir : prépare ton plan de lettre pour demain."},
+ {d:new Date(2026,11,9),n:"Mercredi 9 décembre",exam:"✉️ Début de l'évaluation d'écriture",a:["lecrire","examIm"],note:"Après l'école : écris dans « J'écris ma lettre » les consignes données en classe."},
+ {d:new Date(2026,11,10),n:"Jeudi 10 décembre · pyjama ! 🧸",exam:"📝 Minitest des verbes à l'imparfait",a:["examIm"],note:"Le matin : 5 minutes de « Je conjugue ». Bonne journée pyjama !"}];
+function renderPlan(){const t=new Date(),today=new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime();
+  $("plan").innerHTML=`<p class="consigne">Environ 20 à 30 minutes par jour. Chaque mission peut être refaite : les questions changent à chaque fois !</p>
+   <div class="days">${DAYS.map(D=>`<div class="day${D.d.getTime()===today?" today":""}${D.exam?" exam":""}"><h3>${D.n}${D.d.getTime()===today?" · aujourd'hui":""}</h3>${D.exam?`<p class="d">${D.exam}</p>`:""}
+     <ul>${D.a.map(k=>`<li>${ACTS[k].ic} <a href="#" data-act="${k}">${ACTS[k].tt}</a><span class="s">${stars(S.stars[k]||0)}</span></li>`).join("")}</ul>${D.note?`<p class="muted" style="margin-top:8px">${D.note}</p>`:""}</div>`).join("")}</div>
+   <div class="parent"><h3>👪 Pour les parents</h3><ul>
+    <li><b>Maths « résoudre » :</b> c'est une situation-problème où l'enseignante évalue surtout la <b>démarche</b>. Le « gros problème » de l'application mélange droites, angles, polygones et grands nombres en plusieurs parties, avec une phrase-réponse. Faites-lui faire les calculs <b>sur papier</b>, en colonnes, comme à l'école. Pensez aussi à la pratique du <b>duotang de maths</b>.</li>
+    <li><b>Mot « sécantes » :</b> l'application l'utilise pour des droites qui se croisent sans angle droit. Si la classe dit seulement « ni parallèles ni perpendiculaires », c'est la même idée.</li>
+    <li><b>La lettre :</b> l'enseignante a un <b>modèle enseigné</b> en classe que je n'ai pas. L'exemple de l'application suit la structure habituelle au primaire (lieu et date, formule d'appel, introduction, développement, conclusion, formule de salutation, signature). Le 9 décembre, notez les consignes dans « J'écris ma lettre » : elles deviennent sa liste de vérification. Si leur modèle est différent, envoyez-moi une photo et j'ajuste.</li>
+    <li><b>L'imparfait :</b> l'application vérifie les <b>accents</b> (j'<b>é</b>tais). Une réponse juste sans accent n'est pas acceptée, comme au minitest.</li>
+    <li>Les étoiles sont gardées sur cet appareil.</li></ul>
+    <h3 style="margin-top:12px">📚 Sources</h3><ul class="src">
+     <li><a href="https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques/les-droites-paralleles-et-perpendiculaires-m1667" target="_blank" rel="noopener">Alloprof · Les droites parallèles et perpendiculaires</a></li><li><a href="https://www.alloprof.qc.ca/fr/eleves/bv/mathematiques/les-relations-entre-deux-droites-m1213" target="_blank" rel="noopener">Alloprof · Les relations entre deux droites (sécantes)</a></li>
+     <li><a href="https://www.alloprof.qc.ca/fr/eleves/bv/francais/l-imparfait-de-l-indicatif-primaire-0-f1886mn" target="_blank" rel="noopener">Alloprof · L'imparfait de l'indicatif (2e cycle)</a></li>
+     <li>Le mini Tamtam (aide-mémoire ERPI) de ton cartable : sections 8 et 9 (termes manquants, angles et droites).</li></ul></div>`}
+function renderCountdown(){const t=new Date(),today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+  const c=d=>{const n=Math.round((d-today)/864e5);return n>1?`${n} jours`:n===1?"Demain !":n===0?"Aujourd'hui !":"Terminé ✓"};
+  $("cd").innerHTML=`<div><b>${c(DATES.ma)}</b><span>🧩 Maths · mardi 8 décembre</span></div><div><b>${c(DATES.le)}</b><span>✉️ Lettre · mercredi 9 décembre</span></div><div><b>${c(DATES.im)}</b><span>📝 Imparfait · jeudi 10 décembre</span></div>`}
+
+/* ================= NAV ================= */
+const tabs=[...document.querySelectorAll(".tab")];let back="plan";
+function show(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+  document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==t);if(t!=="run"){back=t;try{history.replaceState(null,"","#"+t)}catch(e){}}
+  if(t==="plan")renderPlan();renderActs()}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
+document.addEventListener("click",e=>{const a=e.target.closest("[data-act]");if(a){e.preventDefault();start(a.dataset.act)}
+  if(e.target.closest("[data-back]")){show(back);scrollTo(0,0)}});
+function start(k){const A=ACTS[k];show("run");scrollTo(0,0);const C=$("runCard");
+  C.innerHTML=`<div class="row noprint" style="margin-top:0"><button class="btn small" data-back>← Retour</button><span style="flex:1"></span><span class="pill">${A.tt}</span></div><div id="body" style="margin-top:12px"></div>`;
+  const body=$("body");
+  if(A.special==="lplan")return runPlan(body,k);
+  if(A.special==="lecrire")return runLettre(body,k);
+  let qs;
+  if(A.bank)qs=A.gen();
+  else if(A.multi){qs=[];for(let i=0;i<A.n;i++)qs.push(...A.gen())}
+  else{qs=[];const seen=new Set();let g=0;while(qs.length<A.n&&g++<400){const q=A.gen();const key=q.q+(q.extra||"")+(q.o||"");if(!seen.has(key)){seen.add(key);qs.push(q)}}}
+  runQuiz(body,qs,(ok,n)=>finish(body,k,ok,n));
+}
+
+function finish(body,k,ok,n,msg,forced){const s=forced||(ok>=n?3:ok>=Math.ceil(n*.7)?2:1);S.stars[k]=Math.max(S.stars[k]||0,s);save();renderActs();if(s===3)boo();
+  body.innerHTML=`<div class="win"><div class="ws">${stars(s)}</div><h2>${s===3?"Brillant comme la neige ! ❄️":s===2?"Bien joué !":"Mission terminée !"}</h2><p class="muted" style="margin-top:6px">${n?`${ok} sur ${n} du premier coup.`:""} ${msg||(s<3?"Refais-la : les questions changent !":"")}</p>
+   <div class="row" style="justify-content:center"><button class="btn primary" data-back>Retour aux missions</button><button class="btn" id="again">Recommencer</button></div></div>`;
+  $("again").onclick=()=>start(k)}
+function boo(){const c=document.createElement("div");c.className="confetti";c.innerHTML=Array.from({length:28},()=>`<i style="left:${Math.random()*100}%;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.6}s">${pick(["❄️","⛄","⭐","🧸","🎁"])}</i>`).join("");document.body.appendChild(c);setTimeout(()=>c.remove(),4800)}
+
+function runQuiz(body,qs,onEnd){let i=0,ok=0;
+  function step(){if(i>=qs.length)return onEnd(ok,qs.length);
+    const q=qs[i];let tried=false;
+    const head=`<p class="prog">Question ${i+1} sur ${qs.length}${q.step?" · "+q.step:""}</p>${q.storyHtml?`<div class="story">${q.storyHtml}</div>`:q.story?`<div class="story">${esc(q.story)}</div>`:""}<p class="qbig">${esc(q.q)}</p>${q.extra||""}`;
+    const next=()=>{i++;step()};
+    const showWhy=good=>{if(q.why){const w=document.createElement("div");w.className="why";w.innerHTML=(good?"✓ ":"💡 ")+esc(q.why);body.appendChild(w)}
+      const b=document.createElement("div");b.className="row";b.innerHTML=`<button class="btn primary" id="nx">Suivant →</button>`;body.appendChild(b);$("nx").focus();$("nx").onclick=next};
+    if(q.type==="num"){
+      body.innerHTML=head+`<div class="row"><input class="ans" inputmode="numeric" autocomplete="off" id="in" aria-label="Réponse"><button class="btn primary" id="ck">Vérifier</button></div><div class="fb" id="fb"></div>`;
+      const inp=$("in"),fb=$("fb");inp.focus();let done=false;
+      const check=()=>{if(done)return;const v=inp.value.replace(/[\s .]/g,"");if(v==="")return;
+        if(+v===q.a){done=true;if(!tried)ok++;inp.classList.add("ok");inp.readOnly=true;fb.className="fb ok";fb.textContent="Bravo !";$("ck").remove();showWhy(true)}
+        else if(!tried){tried=true;inp.classList.add("no","shake");setTimeout(()=>inp.classList.remove("shake"),400);fb.className="fb no";fb.textContent="Pas tout à fait. Vérifie ton calcul et essaie encore !";inp.select()}
+        else{done=true;inp.classList.add("no");inp.readOnly=true;fb.className="fb no";fb.innerHTML=`La réponse est <b>${fmt(q.a)}</b>.`;$("ck").remove();showWhy(false)}};
+      $("ck").onclick=check;inp.onkeydown=e=>{if(e.key==="Enter")check()};
+    }else if(q.type==="word"){
+      body.innerHTML=head+`<div class="row"><input class="ans" id="in" style="max-width:340px;font-size:1.15rem;font-weight:700" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="J'écris le verbe"><button class="btn primary" id="ck">Vérifier</button></div><div class="fb" id="fb"></div>`;
+      const inp=$("in"),fb=$("fb");inp.focus();let done=false;
+      const clean=t=>t.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").trim().replace(/^(je |j'|tu |il |elle |on |nous |vous |ils |elles )/,"").trim();
+      const strip=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"");
+      const check=()=>{if(done)return;const v=clean(inp.value);if(!v)return;
+        const good=q.accept.some(x=>clean(x)===v), accentOnly=!good&&q.accept.some(x=>strip(clean(x))===strip(v));
+        if(good){done=true;if(!tried)ok++;inp.classList.add("ok");inp.readOnly=true;fb.className="fb ok";fb.textContent="Bravo !";$("ck").remove();showWhy(true)}
+        else if(!tried){tried=true;inp.classList.add("no","shake");setTimeout(()=>inp.classList.remove("shake"),400);fb.className="fb no";fb.textContent=accentOnly?"Presque ! Vérifie les accents (é).":"Pas tout à fait. Regarde la terminaison et essaie encore !";inp.select()}
+        else{done=true;inp.classList.add("no");inp.readOnly=true;fb.className="fb no";fb.innerHTML=`La réponse est <b>${esc(q.accept[0])}</b>.`;$("ck").remove();showWhy(false)}};
+      $("ck").onclick=check;inp.onkeydown=e=>{if(e.key==="Enter")check()};
+    }else if(q.type==="seq"){
+      const order=[0,1,2,3].slice(0,q.o.length),mix=shuffle(order),picked=[];
+      const draw=()=>{body.innerHTML=head+`<div class="order"><div class="slot fill"><span class="n">1.</span>${esc(q.first)}</div>${q.o.map((x,j)=>`<div class="slot${picked[j]!=null?" fill":""}"><span class="n">${j+2}.</span>${picked[j]!=null?esc(q.o[picked[j]]):""}</div>`).join("")}</div>
+        <div class="opts" style="margin-top:12px">${mix.filter(j=>!picked.includes(j)).map(j=>`<button class="opt" data-q="${j}">${esc(q.o[j])}</button>`).join("")}</div><div class="fb" id="fb"></div>`;
+        body.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const j=+b.dataset.q;
+          if(j===picked.length){picked.push(j);if(picked.length===q.o.length){if(!tried)ok++;draw();$("fb").className="fb ok";$("fb").textContent=tried?"C'est le bon ordre maintenant.":"Bravo, le bon ordre du premier coup !";showWhy(!tried);return}draw()}
+          else{tried=true;b.classList.add("no","shake");$("fb").className="fb no";$("fb").textContent="Pas encore. Retourne au texte : qu'est-ce qui arrive juste après ?";setTimeout(()=>b.classList.remove("no","shake"),500)}})};
+      draw();
+    }else if(q.type==="short"){
+      body.innerHTML=head+`<div class="row"><input class="ans" id="in" style="max-width:520px;font-size:1.05rem;font-weight:600" autocomplete="off" placeholder="J'écris ma réponse ici"><button class="btn primary" id="ck">Vérifier</button></div><div class="fb" id="fb"></div>`;
+      const inp=$("in");inp.focus();
+      const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+      const check=()=>{if(!inp.value.trim())return;const v=norm(inp.value),good=q.kw.every(g=>g.some(k=>v.includes(norm(k))));
+        $("ck").remove();inp.readOnly=true;inp.classList.add(good?"ok":"no");if(good)ok++;
+        $("fb").className="fb "+(good?"ok":"no");$("fb").textContent=good?"Bravo !":"Compare avec la réponse attendue :";
+        body.insertAdjacentHTML("beforeend",`<div class="model">✍️ Réponse attendue : <b>${esc(q.model)}</b></div>`);showWhy(good)};
+      $("ck").onclick=check;inp.onkeydown=e=>{if(e.key==="Enter")check()};
+    }else if(q.type==="open"){
+      body.innerHTML=head+`<textarea class="f" id="ta" style="min-height:110px" placeholder="J'écris ma réponse en phrases complètes…"></textarea><div class="row"><button class="btn primary" id="ck">J'ai fini ma réponse</button></div>`;
+      $("ta").focus();
+      $("ck").onclick=()=>{if($("ta").value.trim().split(/\s+/).length<4){$("ta").classList.add("shake");setTimeout(()=>$("ta").classList.remove("shake"),400);return}
+        $("ta").readOnly=true;$("ck").parentNode.remove();
+        body.insertAdjacentHTML("beforeend",`<div class="model">💡 Exemple de bonne réponse : <b>${esc(q.model)}</b></div><p style="font-weight:800;margin-top:10px">Je vérifie ma réponse (avec un adulte) :</p><div class="self">${q.check.map((c,j)=>`<label><input type="checkbox" data-c="${j}"> ${esc(c)}</label>`).join("")}</div><div class="row"><button class="btn primary" id="nx">Suivant →</button></div>`);
+        $("nx").onclick=()=>{if(body.querySelectorAll("[data-c]:checked").length===q.check.length)ok++;next()}};
+    }else if(q.type==="multi"){
+      const sel=new Set();
+      body.innerHTML=head+`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${esc(o)}</button>`).join("")}</div><div class="row"><button class="btn primary" id="ck">Vérifier</button></div><div class="fb" id="fb"></div>`;
+      body.querySelector(".opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const j=+b.dataset.o;sel.has(j)?sel.delete(j):sel.add(j);b.classList.toggle("sel")};
+      $("ck").onclick=()=>{if(!sel.size)return;const good=q.a.length===sel.size&&q.a.every(x=>sel.has(x));
+        if(good||tried){if(good&&!tried)ok++;body.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;b.classList.remove("sel");if(q.a.includes(j))b.classList.add("ok");else if(sel.has(j))b.classList.add("no")});
+          $("ck").remove();$("fb").className="fb "+(good?"ok":"no");$("fb").textContent=good?"Bravo !":"Voici les bonnes réponses.";showWhy(good)}
+        else{tried=true;$("fb").className="fb no";$("fb").textContent="Pas tout à fait. Relis le texte et essaie encore !"}};
+    }else{
+      body.innerHTML=head+`<div class="opts${q.o.length<=3&&q.o.every(x=>x.length<22)?" inl":""}">${q.o.map((o,j)=>`<button class="opt" data-o="${j}">${esc(o)}</button>`).join("")}</div><div class="fb" id="fb"></div>`;
+      body.querySelector(".opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const j=+b.dataset.o;
+        if(j===q.a){if(!tried)ok++;b.classList.add("ok");body.querySelectorAll(".opt").forEach(x=>x.disabled=true);$("fb").className="fb ok";$("fb").textContent="Bravo !";showWhy(true)}
+        else{tried=true;b.classList.add("no","shake");b.disabled=true;$("fb").className="fb no";$("fb").textContent="Essaie encore !"}};
+    }}
+  step()}
+
+
+
+/* ================= LETTRE: plan et écriture ================= */
+const PLAN=[["qui","À qui j'écris ? (et Cher ou Chère ?)","Chère grand-maman"],["pourquoi","Pourquoi j'écris ? (introduction)","Pour lui raconter ma semaine et lui dire que je m'ennuie d'elle."],["idee1","Idée 1 du développement","Mon évaluation de maths sur les polygones."],["idee2","Idée 2 du développement","La journée pyjama avec ma classe."],["question","Une question pour la personne","Est-ce que tu vas bien ? As-tu fait du sapin de Noël ?"],["fin","Ma conclusion et ma formule de salutation","J'ai hâte de te voir à Noël. Je t'embrasse très fort,"]];
+function runPlan(body,k){const P=S.plan;
+  body.innerHTML=`<h2 style="font-size:1.4rem;font-weight:900">🗒️ Mon plan de lettre</h2><p class="muted">Des mots-clés suffisent. Ce plan t'aidera en classe.</p>
+   ${PLAN.map(([id,lab,ph])=>`<label class="lb" for="p_${id}">${lab}</label><textarea class="f" id="p_${id}" placeholder="${esc(ph)}">${esc(P[id]||"")}</textarea>`).join("")}
+   <div class="row"><button class="btn good" id="fin">Mon plan est prêt ✓</button><button class="btn small" onclick="window.print()">🖨️ Imprimer</button></div><div class="fb" id="fb"></div>`;
+  body.querySelectorAll("textarea").forEach(t=>t.oninput=()=>{P[t.id.slice(2)]=t.value;save()});
+  $("fin").onclick=()=>{const n=PLAN.filter(([id])=>(P[id]||"").trim()).length;if(n<4){$("fb").className="fb no";$("fb").textContent="Remplis au moins 4 parties.";return}
+    finish(body,k,0,0,n===PLAN.length?"Plan complet ! Tu es prêt.":"Complète toutes les parties pour 3 étoiles.",n===PLAN.length?3:n>=5?2:1)}}
+function runLettre(body,k){
+  body.innerHTML=`<h2 style="font-size:1.4rem;font-weight:900">✉️ J'écris ma lettre</h2>
+   <label class="lb" for="ctr">Les consignes de mon enseignante <span class="muted">(un adulte les écrit ici, une par ligne)</span></label>
+   <textarea class="f" id="ctr" placeholder="Ex. : écrire à un proche&#10;au moins 2 paragraphes dans le développement&#10;une question à la personne">${esc(S.consignes||"")}</textarea>
+   <p class="muted">Modèle : <span class="chip">Lieu et date</span> <span class="chip">Formule d'appel,</span> <span class="chip">Introduction</span> <span class="chip">Développement</span> <span class="chip">Conclusion</span> <span class="chip">Formule de salutation,</span> <span class="chip">Signature</span></p>
+   <textarea class="f" id="txt" style="min-height:260px;font-family:var(--body);font-size:1.05rem" placeholder="Montréal, le 9 décembre 2026&#10;&#10;Chère …,&#10;&#10;…">${esc(S.lettre||"")}</textarea>
+   <div class="cnt" id="cnt"></div>
+   <p style="font-weight:800;margin-top:10px">Je vérifie ma lettre :</p><div class="self" id="chk"></div>
+   <details style="margin-top:10px"><summary class="muted" style="cursor:pointer">💡 Voir l'exemple de lettre</summary><div class="texte">${LETTER.map(([k2,n,t])=>`<p style="margin:6px 0">${esc(t)}</p>`).join("")}</div></details>
+   <div class="row"><button class="btn good" id="fin">J'ai fini ma lettre ✓</button><button class="btn small" onclick="window.print()">🖨️ Imprimer</button></div><div class="fb" id="fb"></div>`;
+  const BASE=["J'ai écrit le lieu et la date en haut à droite.","Ma formule d'appel a « Cher » ou « Chère » et une virgule.","Mon introduction salue la personne et dit pourquoi j'écris.","Mon développement raconte mes nouvelles (un paragraphe par idée).","J'ai une conclusion.","J'ai une formule de salutation avec une virgule, puis ma signature.","J'ai utilisé « tu » partout.","J'ai relu : majuscules, points et accords."];
+  const items=()=>[...BASE,...(S.consignes||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>"Consigne : "+s)];
+  S.chk=S.chk||{};
+  const drawChk=()=>{$("chk").innerHTML=items().map(c=>`<label><input type="checkbox" data-c="${esc(c)}"${S.chk[c]?" checked":""}> ${esc(c)}</label>`).join("");
+    $("chk").querySelectorAll("input").forEach(i=>i.onchange=()=>{S.chk[i.dataset.c]=i.checked;save()})};
+  // Small automatic hints about the structure.
+  const hints=()=>{const t=$("txt").value;const lines=t.split(/\n/).map(s=>s.trim()).filter(Boolean);const h=[];
+    if(!/\ble\s+\d{1,2}(er)?\s+[a-zéû]+\s+\d{4}/i.test(t))h.push("Je ne vois pas encore la date (ex. : « Montréal, le 9 décembre 2026 »).");
+    if(!lines.some(l=>/^(cher|chère)\b.*,\s*$/i.test(l)))h.push("Je ne vois pas de formule d'appel qui commence par « Cher » ou « Chère » et finit par une virgule.");
+    if(/\bvous\b/i.test(t))h.push("Tu as écrit « vous » : à un proche, on écrit avec « tu ».");
+    const ph=t.split(/[.!?]+/).filter(s=>s.trim().split(/\s+/).length>2).length;
+    $("cnt").innerHTML=`<b>${ph}</b> phrase${ph>1?"s":""} · ${t.trim()?t.trim().split(/\s+/).length:0} mots${h.length?`<br><span class="noc">${h.map(esc).join("<br>")}</span>`:t.trim()?` <span class="okc">· la structure a l'air complète</span>`:""}`};
+  $("txt").oninput=()=>{S.lettre=$("txt").value;save();hints()};$("ctr").oninput=()=>{S.consignes=$("ctr").value;save();drawChk()};
+  drawChk();hints();
+  $("fin").onclick=()=>{const all=items(),n=all.filter(c=>S.chk[c]).length;
+    if($("txt").value.trim().split(/\s+/).length<40){$("fb").className="fb no";$("fb").textContent="Ta lettre est encore courte : écris au moins 40 mots.";return}
+    finish(body,k,0,0,n===all.length?"Super lettre ! Lis-la à voix haute à un adulte.":"Coche toute ta liste de vérification pour 3 étoiles.",n===all.length?3:n>=all.length-2?2:1)}}
+
+/* ================= START ================= */
+renderCountdown();renderFiches();
+const h=(location.hash||"").slice(1);
+show(["plan","maths","lettre","imparfait"].includes(h)?h:"plan");
+})();
+
+</script>
+</body>
+</html>
