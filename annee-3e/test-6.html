@@ -379,7 +379,9 @@ const UNIT4=["mm","cm","m","km"];
 part("Use the appropriate units",4,"1 cm = 10 mm · 1 m = 100 cm · 1 km = 1000 m",[
   ["Very small lengths","mm"],["Distance between two cities","km"],["Small lengths","cm"],["Height of a tree","m"],
   ["Length of an eraser","cm"],["Length of a bridge","m"],["Height of a tower","m"],["Length of your room","m"],
-].map(([q,k])=>MC(q,UNIT4,k)));
+].map(([q,k])=>q==="Length of a bridge"
+  ? Object.assign(MC(q,UNIT4,"m"),{mark(it){const x=v(it.id);return !x?"blank":x==="m"||x==="km"?"ok":"no"},key:"m (km is also fine for a long bridge)"})
+  : MC(q,UNIT4,k)));
 part("Express in meters and kilometers",5,"",[
   ...[2,4,5,8].map(k=>BOX(`${k} km = ___ m`,[N(k*1000,"m")])),
   ...[3000,6000,7000,9000].map(m=>BOX(`${fmtN(m)} m = ___ km`,[N(m/1000,"km")])),
